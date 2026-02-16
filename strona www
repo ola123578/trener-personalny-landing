@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trener Personalny - Premium</title>
+<meta name="description" content="Profesjonalny trener personalny w Polsce. Treningi personalne, plany dietetyczne, metamorfozy.">
+<style>
+:root{
+  --bg:#000;
+  --txt:#fff;
+  --accent:#e63946;
+  --card-bg:#111;
+  --card-shadow:0 5px 20px rgba(230,57,70,0.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Arial', sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;scroll-behavior:smooth}
+a{text-decoration:none;color:inherit}
+.skip{position:absolute;left:-999px;top:10px}
+.skip:focus{left:10px}
+
+header{position:sticky;top:0;z-index:1000;background:rgba(0,0,0,0.85)}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem}
+.nav-links{list-style:none;display:flex;gap:2rem}
+.nav-links a:hover{color:var(--accent)}
+
+.hero{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:100vh;
+  padding:0 1rem;
+  background:linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1554284126-0c3f9a7f0c0f?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+}
+.hero h1{font-size:3rem;margin-bottom:1rem;animation:fadeIn 1s ease-out}
+.hero p{font-size:1.5rem;margin-bottom:2rem;animation:fadeIn 1.5s ease-out}
+.btn-cta{
+  background:var(--accent);color:#fff;padding:1rem 2rem;border:none;border-radius:8px;font-size:1.2rem;transition:0.3s;animation:fadeIn 2s ease-out;
+}
+.btn-cta:hover{transform:scale(1.05);box-shadow:0 0 15px var(--accent)}
+
+section{padding:6rem 2rem;text-align:center}
+h2{font-size:2rem;margin-bottom:2rem;color:var(--accent)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem}
+.card{
+  background:var(--card-bg);padding:2rem;border-radius:15px;
+  box-shadow:var(--card-shadow);
+  transition:0.5s;
+}
+.card:hover{transform:translateY(-10px);box-shadow:0 0 30px var(--accent)}
+
+.dlaczego ul{list-style:none;display:flex;flex-direction:column;gap:1rem;max-width:500px;margin:0 auto}
+.dlaczego li{
+  padding:1rem;background:var(--card-bg);border-radius:10px;
+  box-shadow:var(--card-shadow);
+  transition:0.3s;
+}
+.dlaczego li:hover{transform:translateX(5px)}
+
+.slider-container{position:relative;overflow:hidden;max-width:800px;margin:0 auto}
+.slider-track{display:flex;transition:transform 0.5s ease-in-out}
+.slider-item{min-width:100%;box-sizing:border-box;padding:1rem}
+.slider-item img{width:100%;border-radius:15px;transition:0.5s}
+.slider-item img:hover{transform:scale(1.05)}
+.slider-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:1rem;font-size:1.5rem;cursor:pointer;border-radius:50%}
+.slider-btn.left{left:10px}
+.slider-btn.right{right:10px}
+
+.opinie blockquote{background:var(--card-bg);padding:2rem;border-radius:15px;font-style:italic;position:relative;transition:0.3s;margin:1rem}
+.opinie blockquote:hover{transform:scale(1.03)}
+.opinie blockquote::before{content:'“';font-size:2rem;color:var(--accent);position:absolute;top:-10px;left:10px}
+
+.o-mnie p{max-width:600px;margin:0.5rem auto}
+
+.kontakt form{display:flex;flex-direction:column;gap:1rem;max-width:400px;margin:0 auto}
+.kontakt input,.kontakt textarea{padding:1rem;border:none;border-radius:8px;background:#222;color:#fff}
+.kontakt button{margin-top:1rem}
+
+footer{padding:2rem;text-align:center;background:#111}
+footer a{color:var(--accent)}
+
+@media(max-width:768px){
+  .navbar{flex-direction:column;gap:1rem}
+  .dlaczego ul{flex-direction:column}
+}
+
+@keyframes fadeIn{
+  0%{opacity:0;transform:translateY(20px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Pomiń do treści</a>
+
+<header>
+  <nav class="navbar">
+    <div class="logo">Trener Personalny</div>
+    <ul class="nav-links">
+      <li><a href="#oferta">Oferta</a></li>
+      <li><a href="#metamorfozy">Metamorfozy</a></li>
+      <li><a href="#opinie">Opinie</a></li>
+      <li><a href="#o-mnie">O mnie</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Zbuduj formę życia w 90 dni</h1>
+    <p>Treningi personalne + plan żywieniowy + stała opieka</p>
+    <a href="#kontakt" class="btn-cta">Umów darmową konsultację</a>
+  </section>
+
+  <!-- Oferta -->
+  <section id="oferta" class="oferta">
+    <h2>Oferta</h2>
+    <div class="cards">
+      <div class="card"><h3>Trening personalny 1:1</h3><p>Indywidualne sesje dopasowane do Twoich celów.</p></div>
+      <div class="card"><h3>Plan treningowy online</h3><p>Trening w domu lub na siłowni z pełnym wsparciem online.</p></div>
+      <div class="card"><h3>Metamorfoza sylwetki + dieta</h3><p>Kompletny program zmian fizycznych i dietetycznych.</p></div>
+    </div>
+  </section>
+
+  <!-- Dlaczego warto -->
+  <section class="dlaczego">
+    <h2>Dlaczego warto ze mną pracować</h2>
+    <ul>
+      <li>Indywidualne podejście</li>
+      <li>Szybkie efekty</li>
+      <li>Stałe wsparcie i motywacja</li>
+    </ul>
+  </section>
+
+  <!-- Metamorfozy (slider) -->
+  <section id="metamorfozy" class="metamorfozy">
+    <h2>Metamorfozy klientów</h2>
+    <div class="slider-container">
+      <button class="slider-btn left">&#10094;</button>
+      <div class="slider-track">
+        <div class="slider-item"><img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=500&q=80" alt="Metamorfoza 1"><p>+20kg siły</p></div>
+        <div class="slider-item"><img src="https://images.unsplash.com/photo-1614917873130-5f7d39eb607e?auto=format&fit=crop&w=500&q=80" alt="Metamorfoza 2"><p>-8kg tłuszczu</p></div>
+        <div class="slider-item"><img src="https://images.unsplash.com/photo-1593011954176-9838ed8f8464?auto=format&fit=crop&w=500&q=80" alt="Metamorfoza 3"><p>+5kg mięśni</p></div>
+      </div>
+      <button class="slider-btn right">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- Opinie (slider) -->
+  <section id="opinie" class="opinie">
+    <h2>Opinie klientów</h2>
+    <div class="slider-container">
+      <button class="slider-btn left">&#10094;</button>
+      <div class="slider-track">
+        <div class="slider-item"><blockquote>"Dzięki trenerowi osiągnąłem najlepszą formę życia!"</blockquote></div>
+        <div class="slider-item"><blockquote>"Profesjonalizm i motywacja na najwyższym poziomie."</blockquote></div>
+        <div class="slider-item"><blockquote>"Plan dietetyczny i trening idealnie dopasowane."</blockquote></div>
+      </div>
+      <button class="slider-btn right">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- O mnie -->
+  <section id="o-mnie" class="o-mnie">
+    <h2>O mnie</h2>
+    <p>Jestem certyfikowanym trenerem personalnym z 10-letnim doświadczeniem. Pomagam klientom osiągać ich cele fitness w zdrowy i skuteczny sposób.</p>
+    <p>Certyfikaty: NASM, REPs Polska, Dietetyka sportowa</p>
+  </section>
+
+  <!-- Kontakt -->
+  <section id="kontakt" class="kontakt">
+    <h2>Kontakt</h2>
+    <form id="contact-form">
+      <input type="text" placeholder="Imię" required>
+      <input type="tel" placeholder="Telefon" required>
+      <textarea placeholder="Wiadomość" required></textarea>
+      <button type="submit" class="btn-cta">Zacznij już dziś</button>
+    </form>
+    <div class="social">
+      <a href="https://instagram.com" target="_blank">Instagram</a> |
+      <a href="https://wa.me/123456789" target="_blank">WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Dane kontaktowe: trener@example.com | 123-456-789</p>
+  <p>© 2026 Trener Personalny</p>
+</footer>
+
+<script>
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+  anchor.addEventListener('click',function(e){
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// Formularz kontaktowy
+const form=document.getElementById('contact-form');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  alert('Dziękujemy! Skontaktujemy się z Tobą wkrótce.');
+  form.reset();
+});
+
+// Slider logic
+function createSlider(container){
+  const track = container.querySelector('.slider-track');
+  const items = container.querySelectorAll('.slider-item');
+  let index = 0;
+
+  const leftBtn = container.querySelector('.slider-btn.left');
+  const rightBtn = container.querySelector('.slider-btn.right');
+
+  function update() { track.style.transform = `translateX(-${index*100}%)`; }
+  leftBtn.onclick = ()=>{ index = (index-1+items.length)%items.length; update(); }
+  rightBtn.onclick = ()=>{ index = (index+1)%items.length; update(); }
+
+  // Auto slide every 5s
+  setInterval(()=>{ index=(index+1)%items.length; update(); },5000);
+}
+
+// Initialize all sliders
+document.querySelectorAll('.slider-container').forEach(createSlider);
+</script>
+</body>
+</html>
